@@ -5,9 +5,11 @@
 ![SNMP](https://img.shields.io/badge/protocol-SNMP-0a7ea4.svg)
 ![Dashboard](https://img.shields.io/badge/interface-live_dashboard-1f6feb.svg)
 
-Cisco Mon is a lightweight PHP monitoring project for Cisco router visibility over SNMP. It provides a browser based dashboard that displays CPU load, memory usage, and interface traffic in near real time.
+Cisco Mon is a lightweight PHP monitoring project for Cisco Integrated Service router visibility over SNMP. It provides a browser based dashboard that displays CPU load, memory usage, and interface traffic in near real time.
 
 The project is built for simple local deployment. A single page front end renders charts and summary metrics, while a PHP endpoint collects SNMP data and returns JSON for the dashboard to refresh every few seconds.
+
+I have developed and tested this with a Cisco 3825. It should work with other Cisco ISRs in the 3600/3700/3800 family assuming the oids remain the same. 
 
 ## Project Scope
 
@@ -42,35 +44,10 @@ Create a local configuration file from the example and keep it private.
 1. Copy config.local.example.php to config.local.php
 2. Set HOST to the router address
 3. Set COMM to the correct SNMP community string
-4. Leave config.local.php out of source control
-
-The repository ignore rules are already set so local secrets and cache data are not committed.
-
-## Run Locally
-
-From the project folder, start the built in PHP server:
-
-```bash
-php -S 0.0.0.0:8000
-```
-
-Then open:
-
-```text
-http://localhost:8000/index.php
-```
 
 ## Operational Notes
 
 This project polls the device at a short interval to keep charts current. It is best suited for local monitoring, lab environments, and focused operational visibility for a known device rather than broad fleet management.
-
-## Security
-
-Sensitive values are kept outside tracked application code.
-
-1. Store secrets only in config.local.php
-2. Commit config.local.example.php instead of real credentials
-3. Review the ignore rules before pushing to any remote repository
 
 ## License
 
